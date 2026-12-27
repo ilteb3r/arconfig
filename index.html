@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karabina konfigüratörü</title>
+<meta name="claude:search" content="AR-15 tarzı tüfekler için 3B görsel konfigüratör. Namlu, el kundağı, optik, mount, dipçik, kabza, şarjör ve kamuflaj seçilir; Magpul, DLG, EOTECH, Trijicon, BCM, Aero Precision, SureFire gibi markaların ürünleri ağırlık ve ölçüleriyle listelenir; stüdyo ışığındaki gerçekçi model anında değişir, parmakla döndürülür. Altında parça sekmeleri ve küçük resimler. Oyunlardaki silah özelleştirme ekranına (gunsmith, loadout builder) benzer.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1f2022"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Karabina">
+<style>@font-face{font-family:'Saira';font-weight:400 700;font-display:swap;src:url(fonts/saira-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:'Saira';font-weight:400 700;font-display:swap;src:url(fonts/saira-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fonts/condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fonts/condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+#opts{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#17181a,#f4f3ef);--mut:light-dark(#5c5e62,#a9abaf);--line:light-dark(#d9d9d6,#36383c);--cell:light-dark(#f3f2ee,#242629);--acc:#c8202f;--stage:#1f2022;--son:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Saira,system-ui,sans-serif;display:grid;grid-template:minmax(270px,46%) minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:900px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 420px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;background:var(--stage);color:var(--son);overflow:hidden;display:flex;flex-direction:column;transition:background .25s}
+#stage header{display:flex;align-items:center;gap:4px;padding:6px 8px 0 16px;z-index:2}
+h1{white-space:nowrap;font:700 21px/1.05 "Saira Condensed",Saira,sans-serif;margin:0;flex:1}
+.ic{background:none;border:0;width:44px;padding:0;display:grid;place-items:center;border-radius:8px}
+.ic:hover{background:#0001}.ic:disabled{opacity:.3;cursor:default}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gun{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#gun:active{cursor:grabbing}#nogl{margin:auto;color:inherit;z-index:1}
+#stats{display:flex;gap:18px;padding:0 16px 10px;align-items:end;z-index:2;margin-top:auto;pointer-events:none}#stats nav{pointer-events:auto}
+#stats div{background:color-mix(in srgb,var(--stage) 78%,transparent);border-radius:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--stage) 78%,transparent);font-size:13px;line-height:1.2}#stats b{display:block;font:700 22px/1.05 "Saira Condensed",Saira,sans-serif;font-variant-numeric:tabular-nums}
+#stats nav{margin-left:auto;display:flex;gap:4px}#stats nav button{background:var(--son);color:var(--stage);border:0;border-radius:8px;padding:0 12px;font-weight:600;font-size:14px}
+#toast{position:absolute;left:16px;right:16px;bottom:66px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#17181a;color:#fff;padding:9px 14px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+#toast.on{opacity:1}
+@media(min-width:900px){h1{font-size:34px}#stage header{padding:18px 18px 0 28px}#stats{padding:0 28px 24px;gap:32px}#stats b{font-size:34px}}
+</style>
+<main id="stage">
+<header><h1>Karabina konfigüratörü</h1>
+<button class="ic" id="undo" aria-label="Geri al"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button class="ic" id="redo" aria-label="Yinele"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button class="ic" id="rnd" aria-label="Rastgele konfigürasyon"><svg viewBox="0 0 24 24"><path d="M3 6h4l10 12h4M3 18h4l3-3.600M14 9.600 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button></header>
+<canvas id="gun" tabindex="0" aria-label="Seçili konfigürasyonun 3B görünümü. Ok tuşlarıyla döndür, artı ve eksiyle yakınlaştır."></canvas><p id="nogl" hidden>3B görünüm için WebGL 2 destekleyen bir tarayıcı gerekiyor.</p>
+<div id="stats"><div><b id="sL"></b>toplam boy</div><div><b id="sW"></b>yaklaşık, boş</div><nav><button id="vl">Sol</button><button id="vr">Sağ</button><button id="fit">Tümü</button></nav></div>
+<div id="toast" role="status"></div>
+</main>
+<style>
+#panel{display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none;scrollbar-width:none;padding:0 8px}
+#tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:0 11px;font-weight:500;color:var(--mut);min-height:48px}
+#tabs [aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:700}
+#opts{overflow-y:auto;padding:14px 16px 28px;flex:1}
+h2{font-size:15px;font-weight:600;margin:18px 0 8px}h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
+.o{background:var(--cell);border:2px solid transparent;border-radius:10px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;line-height:1.2}
+.o canvas,.o i{display:block;width:100%;aspect-ratio:15/7;margin-bottom:5px;background:#4a4c4f;border-radius:6px;pointer-events:none}
+.o b{font-weight:600;font-size:15px}.o small{font-size:13px;color:var(--mut)}
+.o[aria-pressed=true],.c[aria-pressed=true]{border-color:var(--acc)}
+.o:disabled{opacity:.42;cursor:not-allowed}
+.brands{margin-bottom:8px}p a{color:inherit;font-weight:600}.o:disabled small{color:inherit}.row{display:flex;flex-wrap:wrap;gap:6px}
+.c{background:var(--cell);border:2px solid transparent;border-radius:8px;padding:0 13px;font-weight:500}
+.c:disabled{opacity:.35;cursor:not-allowed}.c[aria-pressed=true]{font-weight:700}
+.sw i{aspect-ratio:auto;height:52px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+input[type=text]{flex:1;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.pri{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:0 16px;font-weight:600}
+.sv{display:flex;gap:6px;margin-top:6px}.sv .c:first-child{flex:1;text-align:left}
+p{font-size:14px;color:var(--mut);margin:14px 0 0;max-width:60ch}
+@media(min-width:900px){#panel{border-left:1px solid var(--line)}#tabs{flex-wrap:wrap;padding:8px}#tabs button{min-height:44px}}
+</style>
+<section id="panel" aria-label="Parça seçimi"><div id="tabs" role="tablist"></div><div id="opts"></div></section>
+<script src="three.min.js"></script>
+<script src="models.js"></script>
+<script src="models2.js"></script>
+<script src="models3.js"></script>
+<script src="models4.js"></script>
+<script src="products.js"></script>
+<script src="data.js"></script>
+<script src="paint.js"></script>
+<script src="hdri.js"></script>
+<script src="bake.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()</script></body></html>
