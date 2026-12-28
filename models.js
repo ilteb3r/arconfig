@@ -121,7 +121,8 @@ function barrel(b,m,gx,prof,cl){const r={ince:7.5,std:9.2,agir:11.5,oluk:11.5,ko
  if(prof=='oluk'&&e-mid>50){b.rev('barrel',[...p,[mid,r],[mid+8,r]],'x');const s=[];for(let i=0;i<8;i++)for(const[f,k]of[[0,r],[.42,r],[.52,r-2],[.71,r-3],[.9,r-2]])s.push([Math.cos((i+f)/8*TAU)*k,Math.sin((i+f)/8*TAU)*k]);b.sec('barrel',poly(s),mid+7,e-10,0);b.rev('barrel',[[e-12,r-.5],[e-10,r],[e,r],[e+2,8],[m,8],[m,4],[m-6,3]],'x')}
  else b.rev('barrel',[...p,[mid,r],...(prof=='basamak'?[[e-12,r],[e-10,8.6]]:[]),[e,prof=='basamak'?8.6:q],[e+2,th],[m,th],[m,4],[m-6,3]],'x');
  b.rev('steel',[[0,2.4],[gx+4,2.4]],'x',[0,-17.5,0],16);
- if(cl){const f=gx,P=d=>new T3.Matrix4().makeTranslation(f,0,0),t=P();
+ if(cl=='alcak'||cl=='ray'){const x=gx,y=cl=='ray';b.sec('steel',rr(-10.500,-24,21,35.500,8),x,x+(y?42:24),1);for(const u of y?[8,34]:[6,18])b.bolt(x+u,8,1.900,9.500);if(y){b.sec('body','M-7.500,-25H7.500L9.500,-18H-9.500Z',x,x+42,.8);b.rail('body',x,x+42)}}
+ else if(cl){const f=gx,P=d=>new T3.Matrix4().makeTranslation(f,0,0),t=P();
   b.ex('body','M0,-10V-19.5L3,-22L27,-54.5H47.5V-6H0Z'+'M9,-21.5L30.5,-50.5H33.5V-38H40V-21.5Z'+rr(11,-13,24.5,4,1.4),9,1.6,0,t);
   for(const q of[1,-1])b.ex('body','M25,-52L34,-64Q36.5,-68 41.5,-68Q47.5,-68 47.5,-61V-49H25Z',3,1.1,q*5.6,t);b.box('body',26,-54,0,21,5,13,1.2,t);b.cyl('steel','y',[41,0,0],1.3,53,66,.3,12,t);b.cyl('body','y',[36.7,0,0],4.4,36,50,.6,20,t);
   b.cyl('body','x',[0,-15.5,0],6,0,47,1.2,24,t);b.rev('body',[[-1,10.5],[0,11.8],[12,11.8],[13,10.5]],'x',[0,0,0],36,t);b.rev('body',[[36,10.5],[37,11.8],[48,11.8],[49,10.5]],'x',[0,0,0],36,t);
