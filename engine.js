@@ -57,7 +57,7 @@ const FX={steel:M({color:'#2d2e30',metalness:.85,roughness:.44,roughnessMap:rTur
 const PM=new Map,tex={};
 const SL={body:{metalness:.45,roughness:.52,roughnessMap:rMetal,normalMap:grain,normalScale:nv(.35)},barrel:{metalness:.75,roughness:.45,roughnessMap:rTurn,normalMap:turn,normalScale:nv(.3)},can:{metalness:.4,roughness:.58,roughnessMap:rTurn,normalMap:turn,normalScale:nv(.25)},poly:{metalness:0,roughness:.54,roughnessMap:rPoly,normalMap:rough,normalScale:nv(.3)},grip:{metalness:0,roughness:.72,roughnessMap:rPoly,normalMap:stip,normalScale:nv(.55)},kumas:{metalness:0,roughness:1,normalMap:cloth,normalScale:nv(1.1)},carbon:{metalness:.25,roughness:.4,roughnessMap:rMetal,normalMap:weave,normalScale:nv(.28)}};
 function mat(slot,paint){if(FX[slot])return FX[slot];const k=slot+paint;let m=PM.get(k);if(m)return m;const o={...SL[slot]},c=SOLID[paint];if(c){o.color=slot=='carbon'&&paint=='siyah'?'#1a1b1d':c[1];if(paint=='celik'&&slot!='poly'&&slot!='grip'){o.metalness=1;o.roughness=.3}else if(paint!='siyah'){o.metalness=Math.min(o.metalness,.2);o.roughness=Math.max(o.roughness,.55)}}
- else{o.map=tex[paint]||null;if(o.map&&o.map.userData.hp){delete o.normalMap;delete o.normalScale;o.bumpMap=o.map;o.bumpScale=.5}o.color='#a9a69f';o.metalness=Math.min(o.metalness,.08);o.roughness=Math.max(.6,o.roughness)}
+ else{o.map=tex[paint]||null;if(o.map&&o.map.userData.hp){delete o.normalMap;delete o.normalScale;o.bumpMap=o.map;o.bumpScale=.5}o.color='#a9a69f';o.metalness=Math.min(o.metalness,.08);o.roughness=Math.max(.6,o.roughness);if(CAM[paint]?.[1]=='mal'){o.color='#ffffff';o.metalness=0;o.roughness=.42;delete o.normalMap;delete o.normalScale}}
  m=M(o,slot!='grip'&&slot!='poly'&&slot!='kumas',{poly:.9,grip:.9,kumas:.6}[slot]||0,{poly:.2,grip:.16,kumas:.1,barrel:.05,can:.07,carbon:.03}[slot]??.1);PM.set(k,m);return m}
 /* geometri önbelleği */
 const GC=new Map;
@@ -95,8 +95,8 @@ async function setEnv(k){if(!HDRI[k])k='studio';if(k==envK)return;envK=k;if(envs
 const ray=new T.Raycaster;
 return{env:setEnv,onEnv:f=>{onEnv=f},size:p=>{const b=bounds([{...p,scl:null,off:[0,0,0]}]);return b.getSize(new T.Vector3)},lit:()=>!!scene.environment,rLive,fill:ps=>{fill(main,ps);R.shadowMap.needsUpdate=true;floor.position.y=bounds(ps).min.y-14;ground();inval()},main,bounds,fit,view,inval,shot,cv,cam,setBg:b=>{BG=b;inval()},wear:v=>{uW.value=v;inval()},aspect:()=>{const r=cv.getBoundingClientRect();return r.width/Math.max(1,r.height)},
  pick(x,y){const r=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),cam);return ray.intersectObjects(main.children)[0]?.object.userData},
- camo(k,img,hp){const t=new T.Texture(img);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;t.userData={hp};tex[k]=t;for(const[n,m]of PM)if(n.endsWith(k)&&!m.map){m.map=t;if(hp){m.normalMap=null;m.bumpMap=t;m.bumpScale=.5}m.needsUpdate=true}inval()},
- scale(s){for(const t of Object.values(tex))t.repeat.setScalar(100/((t.userData.hp?540:240)*s))},
+ camo(k,img,hp){const t=new T.Texture(img);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.needsUpdate=true;t.userData={hp,mal:CAM[k][1]=='mal'};tex[k]=t;for(const[n,m]of PM)if(n.endsWith(k)&&!m.map){m.map=t;if(hp){m.normalMap=null;m.bumpMap=t;m.bumpScale=.5}m.needsUpdate=true}inval()},
+ scale(s){for(const t of Object.values(tex))t.repeat.setScalar(t.userData.mal?100/260:100/((t.userData.hp?540:240)*s))},
  still:(w,h)=>shot(null,w,h,fitAsp(w/h),BG,PX),freeX:()=>PX.free()};
 function fitAsp(){return{...view}}
 })();

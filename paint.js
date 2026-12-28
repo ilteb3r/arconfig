@@ -33,3 +33,12 @@ function handPaint(key){const T=1024,mk=()=>{const c=document.createElement('can
  hkis(){base('#4a4e45',6);for(let i=0;i<215;i++)stroke(R(0,T),R(0,T),R(-.3,.3)+(r()<.14?1.3:0),R(120,300),R(24,44),P(['#e4e4dd','#d6d8d2','#eeeee9','#c6cac6']),R(.7,1.1));for(let i=0;i<7;i++)patch(R(0,T),R(0,T),R(110,230),R(30,60),R(-.4,.4),'#8b918b',.9);chips(110,15)},
  hyip(){base('#b19c72',6);for(const[c,n,w]of[['#66704a',7,72],['#6d5139',5,60],['#3a3c32',3,48]])for(let i=0;i<n;i++)band(R(0,T),R(0,T),R(.3,1.1),R(560,950),R(w*.7,w),c,.6);fog('#8e8058',6000,.4);chips(130,20)}};
  F[key]();fog('#1d1c18',3500,.22);fog('#f0ead8',2500,.14);return C}
+
+/* Ahşap ve bakalit: damar yönü namlu boyunca, kenarları birleşir */
+Object.assign(CAM,{ceviz:['Ceviz ahşap','mal'],kizil:['Kızıl kontrplak','mal'],bakalit:['Bakalit','mal']});SOLID.erik=['Erik polimer','#4a2430'];
+function malPaint(k){const T=1024,c=document.createElement('canvas');c.width=c.height=T;const x=c.getContext('2d'),m=x.createImageData(T,T),d=m.data,H=(a,b)=>{let h=Math.imul(a,374761393)+Math.imul(b,668265263)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},V=(u,v,p,q,s)=>{const i=Math.floor(u),j=Math.floor(v),f=u-i,g=v-j,F=f*f*(3-2*f),G=g*g*(3-2*g),w=(a,b)=>H(((a%p)+p)%p+s*131,((b%q)+q)%q+s*71);return(w(i,j)*(1-F)+w(i+1,j)*F)*(1-G)+(w(i,j+1)*(1-F)+w(i+1,j+1)*F)*G},L=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ const C={ceviz:[[46,27,16],[78,47,27],[98,62,37]],kizil:[[70,33,14],[108,56,23],[130,74,34]],bakalit:[[78,32,12],[114,52,18],[132,68,28]]}[k];
+ for(let j=0;j<T;j++)for(let i=0;i<T;i++){const u=i/T,v=j/T;let t,n;if(k=='bakalit'){const a=V(u*9,v*9,9,9,3)*.5+V(u*23,v*23,23,23,4)*.3+V(u*70,v*70,70,70,5)*.2;t=a+(V(u*200,v*60,200,60,6)-.5)*.34;n=(H(i,j)-.5)*10}
+  else{const w=V(u*3,v*4,3,4,1)*.9+V(u*7,v*11,7,11,2)*.25,g=v*(k=='kizil'?40:22)+w*(k=='kizil'?1.700:2.600),r=Math.abs((g%1+1)%1-.5)*2;t=Math.pow(r,.8)*.30+.14+V(u*14,v*260,14,260,7)*.40+(V(u*2,v*5,2,5,8)-.5)*.35;n=(V(u*40,v*512,40,512,9)-.5)*26;if(V(u*26,v*340,26,340,11)>.84)n-=26}
+  t=Math.max(0,Math.min(1,t));const q=t<.5?L(C[0],C[1],t*2):L(C[1],C[2],t*2-1),o=(j*T+i)*4;d[o]=q[0]+n;d[o+1]=q[1]+n*.7;d[o+2]=q[2]+n*.45;d[o+3]=255}
+ x.putImageData(m,0,0);return c}
