@@ -82,4 +82,4 @@ p{font-size:14px;color:var(--mut);margin:14px 0 0;max-width:60ch}
 <script src="bake.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.()</script></body></html>
+<script>if('serviceWorker'in navigator){const n=navigator.serviceWorker,had=n.controller;let up=0;n.register('sw.js');n.addEventListener('controllerchange',()=>{if(had)up=1});document.addEventListener('visibilitychange',()=>{if(up&&document.hidden)location.reload()})}navigator.storage?.persist?.()</script></body></html>
