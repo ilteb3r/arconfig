@@ -61,7 +61,7 @@ function mat(slot,paint){if(FX[slot])return FX[slot];const k=slot+paint;let m=PM
  m=M(o,slot!='grip'&&slot!='poly'&&slot!='kumas',{poly:.9,grip:.9,kumas:.6}[slot]||0,{poly:.2,grip:.16,kumas:.1,barrel:.05,can:.07,carbon:.03}[slot]??.1);PM.set(k,m);return m}
 /* geometri önbelleği */
 const GC=new Map;
-function geo(p){let g=GC.get(p.key);if(!g){const b=new Bag;p.fn(b);g=b.done();GC.set(p.key,g);if(GC.size>200){const k=GC.keys().next().value;for(const x of Object.values(GC.get(k)))x.dispose();GC.delete(k)}}return g}
+function geo(p){let g=GC.get(p.key);if(!g){const b=new Bag;p.fn(b);g=b.done();GC.set(p.key,g);if(GC.size>48){const k=GC.keys().next().value;for(const x of Object.values(GC.get(k)))x.dispose();GC.delete(k)}}return g}
 function fill(grp,ps){grp.clear();for(const p of ps){const g=geo(p);for(const s in g){const[s0,pp]=s.split('@'),sl=p.c=='muz'&&s=='steel'?'can':s0,m=new T.Mesh(g[s],mat(sl,pp?pp=='>'?p.p2||p.paint:pp:p.paint));m.position.set(...p.off);if(p.scl)m.scale.set(...p.scl);m.castShadow=!m.material.transparent;m.receiveShadow=true;m.userData.c=p.c;m.userData.k=p.pk;grp.add(m)}}return grp}
 function bounds(ps){const b=new T.Box3,v=new T.Vector3;for(const p of ps)for(const g of Object.values(geo(p))){const q=g.boundingBox.clone();if(p.scl){v.set(...p.scl);q.min.multiply(v);q.max.multiply(v)}b.union(q.translate(v.set(...p.off)))};return b}
 /* işlem hattı */
